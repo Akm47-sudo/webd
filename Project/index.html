@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Rocket Launch Procedure | Mission Control</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="stars" aria-hidden="true"></div>
+
+  <header class="hero">
+    <div class="hero-content">
+      <span class="badge">MISSION SEQUENCE • T-MINUS TO ORBIT</span>
+      <h1>Rocket Launch Procedure</h1>
+      <p>
+        An end-to-end overview of the standard operational phases required to
+        prepare, ignite, and guide a multi-stage launch vehicle safely into orbit.
+      </p>
+      <a href="#timeline" class="btn">View Launch Timeline</a>
+    </div>
+
+    <!-- Pure CSS Rocket Illustration -->
+    <div class="launch-pad" aria-hidden="true">
+      <div class="rocket">
+        <div class="nose-cone"></div>
+        <div class="body">
+          <div class="window"></div>
+        </div>
+        <div class="fin fin-left"></div>
+        <div class="fin fin-right"></div>
+        <div class="exhaust"></div>
+      </div>
+      <div class="pad-base"></div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Quick Status Overview -->
+    <section class="status-grid" aria-label="Mission Parameters">
+      <article class="stat-card">
+        <h3>Phases</h3>
+        <p class="stat-value">06</p>
+        <span class="stat-note">Pre-launch to SECO</span>
+      </article>
+      <article class="stat-card">
+        <h3>Go / No-Go</h3>
+        <p class="stat-value">100%</p>
+        <span class="stat-note">Poll required at T-10m</span>
+      </article>
+      <article class="stat-card">
+        <h3>Critical Gate</h3>
+        <p class="stat-value">Max-Q</p>
+        <span class="stat-note">Peak aerodynamic stress</span>
+      </article>
+      <article class="stat-card">
+        <h3>Target State</h3>
+        <p class="stat-value">Orbit</p>
+        <span class="stat-note">Nominal velocity achieved</span>
+      </article>
+    </section>
+
+    <!-- Launch Timeline -->
+    <section id="timeline" class="timeline-section">
+      <h2>Step-by-Step Launch Sequence</h2>
+      <p class="section-subtitle">
+        Click any phase below to expand its verification checklist.
+      </p>
+
+      <div class="timeline">
+        <article class="timeline-item">
+          <div class="time-marker">T-24h</div>
+          <div class="card">
+            <h3>1. Rollout &amp; Pad Integration</h3>
+            <p>
+              The launch vehicle is transported to the pad, erected vertically,
+              and connected to ground support equipment (power, data, and
+              umbilicals).
+            </p>
+            <details>
+              <summary>Phase Checklist</summary>
+              <ul>
+                <li>Structural hold-down clamps locked and verified</li>
+                <li>Weather balloon / upper-level wind telemetry active</li>
+                <li>Range safety flight termination system armed for test</li>
+              </ul>
+            </details>
+          </div>
+        </article>
+
+        <article class="timeline-item">
+          <div class="time-marker">T-02h</div>
+          <div class="card">
+            <h3>2. Propellant Loading</h3>
+            <p>
+              Cryogenic oxidizer and fuel are slowly pumped into the vehicle
+              tanks while boil-off vents maintain safe internal pressures.
+            </p>
+            <details>
+              <summary>Phase Checklist</summary>
+              <ul>
+                <li>Thermal conditioning ("chilldown") completed</li>
+                <li>Stage 1 &amp; Stage 2 tanks filled to flight load</li>
+                <li>Pad cleared of all non-essential personnel</li>
+              </ul>
+            </details>
+          </div>
+        </article>
+
+        <article class="timeline-item">
+          <div class="time-marker">T-10m</div>
+          <div class="card">
+            <h3>3. Terminal Count &amp; Go/No-Go Poll</h3>
+            <p>
+              Flight controllers conduct a final poll across propulsion,
+              avionics, weather, and range safety before handing control to the
+              automated launch sequencer.
+            </p>
+            <details>
+              <summary>Phase Checklist</summary>
+              <ul>
+                <li>All flight directors report "GO" for launch</li>
+                <li>Vehicle switched to internal battery power</li>
+                <li>Water deluge system primed beneath the pad</li>
+              </ul>
+            </details>
+          </div>
+        </article>
+
+        <article class="timeline-item">
+          <div class="time-marker">T+00s</div>
+          <div class="card">
+            <h3>4. Engine Ignition &amp; Liftoff</h3>
+            <p>
+              First-stage engines ignite seconds before T-0 while computers
+              verify nominal thrust and chamber pressure before releasing the
+              hold-down clamps.
+            </p>
+            <details>
+              <summary>Phase Checklist</summary>
+              <ul>
+                <li>Ignition sequence verified nominal</li>
+                <li>Hold-down clamps released at T+00s</li>
+                <li>Tower cleared &amp; pitch-over maneuver initiated</li>
+              </ul>
+            </details>
+          </div>
+        </article>
+
+        <article class="timeline-item">
+          <div class="time-marker">T+01m</div>
+          <div class="card">
+            <h3>5. Max-Q (Maximum Dynamic Pressure)</h3>
+            <p>
+              As velocity climbs while air remains dense, the rocket briefly
+              throttles back to minimize structural stress before accelerating
+              toward space.
+            </p>
+            <details>
+              <summary>Phase Checklist</summary>
+              <ul>
+                <li>Engines throttled down during peak aerodynamic load</li>
+                <li>Trajectory and guidance deviation within corridor</li>
+                <li>Throttle up commanded after passing Max-Q</li>
+              </ul>
+            </details>
+          </div>
+        </article>
+
+        <article class="timeline-item">
+          <div class="time-marker">T+03m+</div>
+          <div class="card">
+            <h3>6. MECO, Stage Separation &amp; Orbit</h3>
+            <p>
+              The first stage shuts down (MECO) and detaches. The upper-stage
+              engine ignites, the payload fairing jettisons above the
+              atmosphere, and the vehicle accelerates to orbital velocity.
+            </p>
+            <details>
+              <summary>Phase Checklist</summary>
+              <ul>
+                <li>Main Engine Cutoff (MECO) confirmed</li>
+                <li>Clean stage separation &amp; second-stage ignition (SES-1)</li>
+                <li>Second Engine Cutoff (SECO) &amp; payload deployment</li>
+              </ul>
+            </details>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>Pure HTML5 &amp; CSS3 Project • Rocket Launch Procedure Overview</p>
+  </footer>
+</body>
+</html>

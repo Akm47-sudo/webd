@@ -1,0 +1,357 @@
+/* Base Reset & Theme Variables */
+:root {
+  --bg-dark: #070b14;
+  --bg-panel: #111827;
+  --bg-card: #162033;
+  --accent: #38bdf8;
+  --accent-warm: #f97316;
+  --text-main: #e2e8f0;
+  --text-muted: #94a3b8;
+  --border: rgba(148, 163, 184, 0.2);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  background-color: var(--bg-dark);
+  color: var(--text-main);
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+
+/* Subtle CSS Starfield */
+.stars {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background-image:
+    radial-gradient(2px 2px at 20px 30px, #ffffff, transparent),
+    radial-gradient(1.5px 1.5px at 90px 120px, #cbd5e1, transparent),
+    radial-gradient(1px 1px at 160px 70px, #e2e8f0, transparent),
+    radial-gradient(2px 2px at 250px 180px, #93c5fd, transparent);
+  background-size: 320px 240px;
+  opacity: 0.35;
+}
+
+/* Hero Section */
+.hero {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 4rem 1.5rem 3rem;
+  display: grid;
+  grid-template-columns: 1.3fr 1fr;
+  gap: 2.5rem;
+  align-items: center;
+}
+
+.badge {
+  display: inline-block;
+  font-size: 0.75rem;
+  letter-spacing: 0.12em;
+  color: var(--accent);
+  border: 1px solid rgba(56, 189, 248, 0.4);
+  background: rgba(56, 189, 248, 0.1);
+  padding: 0.35rem 0.8rem;
+  border-radius: 999px;
+  margin-bottom: 1rem;
+  font-weight: 600;
+}
+
+.hero h1 {
+  font-size: clamp(2.2rem, 5vw, 3.4rem);
+  line-height: 1.15;
+  margin-bottom: 1rem;
+}
+
+.hero p {
+  color: var(--text-muted);
+  max-width: 52ch;
+  margin-bottom: 1.75rem;
+}
+
+.btn {
+  display: inline-block;
+  text-decoration: none;
+  background: var(--accent);
+  color: #04101d;
+  font-weight: 700;
+  padding: 0.75rem 1.4rem;
+  border-radius: 8px;
+  transition: transform 0.2s ease, background 0.2s ease;
+}
+
+.btn:hover {
+  transform: translateY(-2px);
+  background: #7dd3fc;
+}
+
+/* Pure CSS Rocket */
+.launch-pad {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  height: 290px;
+  position: relative;
+}
+
+.rocket {
+  position: relative;
+  width: 64px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  animation: hover-thrust 2.6s ease-in-out infinite;
+}
+
+.nose-cone {
+  width: 0;
+  height: 0;
+  border-left: 24px solid transparent;
+  border-right: 24px solid transparent;
+  border-bottom: 48px solid var(--accent-warm);
+}
+
+.body {
+  width: 48px;
+  height: 112px;
+  background: linear-gradient(90deg, #cbd5e1 0%, #f8fafc 45%, #94a3b8 100%);
+  border-radius: 0 0 6px 6px;
+  display: flex;
+  justify-content: center;
+  padding-top: 24px;
+  position: relative;
+  z-index: 2;
+}
+
+.window {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: #0ea5e9;
+  border: 3px solid #1e293b;
+}
+
+.fin {
+  position: absolute;
+  bottom: 24px;
+  width: 22px;
+  height: 44px;
+  background: var(--accent-warm);
+  z-index: 1;
+}
+
+.fin-left {
+  left: -10px;
+  border-radius: 100% 0 0 15%;
+}
+
+.fin-right {
+  right: -10px;
+  border-radius: 0 100% 15% 0;
+}
+
+.exhaust {
+  width: 24px;
+  height: 36px;
+  background: linear-gradient(to bottom, #fef08a, #f97316, transparent);
+  border-radius: 0 0 50% 50%;
+  animation: flicker 0.16s infinite alternate;
+}
+
+.pad-base {
+  width: 150px;
+  height: 12px;
+  background: #334155;
+  border-top: 2px solid #64748b;
+  border-radius: 4px;
+  margin-top: 6px;
+}
+
+@keyframes hover-thrust {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-16px); }
+}
+
+@keyframes flicker {
+  from { height: 32px; opacity: 0.85; }
+  to { height: 48px; opacity: 1; }
+}
+
+/* Status Cards */
+main {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 1.5rem 4rem;
+}
+
+.status-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 1rem;
+  margin-bottom: 3.5rem;
+}
+
+.stat-card {
+  background: var(--bg-panel);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 1.25rem;
+}
+
+.stat-card h3 {
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--text-muted);
+}
+
+.stat-value {
+  font-size: 1.8rem;
+  font-weight: 700;
+  color: var(--accent);
+  margin: 0.25rem 0;
+}
+
+.stat-note {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+
+/* Timeline Section */
+.timeline-section h2 {
+  font-size: 1.85rem;
+  margin-bottom: 0.35rem;
+}
+
+.section-subtitle {
+  color: var(--text-muted);
+  margin-bottom: 2rem;
+}
+
+.timeline {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  padding-left: 1.25rem;
+  border-left: 2px solid rgba(56, 189, 248, 0.35);
+}
+
+.timeline-item {
+  position: relative;
+  display: grid;
+  grid-template-columns: 90px 1fr;
+  gap: 1rem;
+  align-items: start;
+}
+
+.timeline-item::before {
+  content: "";
+  position: absolute;
+  left: -1.68rem;
+  top: 0.55rem;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 0 4px var(--bg-dark);
+}
+
+.time-marker {
+  font-family: "Courier New", monospace;
+  font-weight: 700;
+  color: var(--accent-warm);
+  padding-top: 0.35rem;
+}
+
+.card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 1.25rem 1.4rem;
+  transition: border-color 0.2s ease, transform 0.2s ease;
+}
+
+.card:hover {
+  border-color: rgba(56, 189, 248, 0.55);
+  transform: translateX(4px);
+}
+
+.card h3 {
+  margin-bottom: 0.4rem;
+}
+
+.card p {
+  color: var(--text-muted);
+  font-size: 0.95rem;
+  margin-bottom: 0.9rem;
+}
+
+/* Pure HTML/CSS Expandable Checklists */
+details {
+  border-top: 1px solid var(--border);
+  padding-top: 0.65rem;
+}
+
+summary {
+  cursor: pointer;
+  color: var(--accent);
+  font-weight: 600;
+  font-size: 0.9rem;
+  list-style: none;
+}
+
+summary::before {
+  content: "▸ ";
+}
+
+details[open] summary::before {
+  content: "▾ ";
+}
+
+details ul {
+  margin-top: 0.65rem;
+  padding-left: 1.2rem;
+  color: var(--text-main);
+  font-size: 0.9rem;
+}
+
+details li {
+  margin-bottom: 0.3rem;
+}
+
+footer {
+  text-align: center;
+  padding: 2rem 1rem;
+  border-top: 1px solid var(--border);
+  color: var(--text-muted);
+  font-size: 0.85rem;
+}
+
+/* Responsive Layout */
+@media (max-width: 760px) {
+  .hero {
+    grid-template-columns: 1fr;
+    text-align: center;
+    padding-top: 2.5rem;
+  }
+
+  .hero p {
+    margin-inline: auto;
+  }
+
+  .timeline-item {
+    grid-template-columns: 1fr;
+    gap: 0.35rem;
+  }
+}
